@@ -35,9 +35,16 @@ function readBody(req, max = P.MAX_BODY) {
   });
 }
 
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': 'x-lan-session, content-type',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-max-age': '600'
+};
+
 function sendJson(res, code, obj) {
   const body = JSON.stringify(obj);
-  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-length': Buffer.byteLength(body) });
+  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-length': Buffer.byteLength(body), ...CORS });
   res.end(body);
 }
 
@@ -249,6 +256,7 @@ export function createHost(opts = {}) {
   function lanHandler(req, res) {
     const ip = req.socket.remoteAddress?.replace(/^::ffff:/, '') || '';
     if (!P.isPrivateIPv4(ip)) { sendJson(res, 403, { error: 'LAN only' }); return; }
+    if (req.method === 'OPTIONS') { res.writeHead(204, CORS); res.end(); return; }
     const url = new URL(req.url, 'http://lan.local');
     const route = url.pathname;
 
