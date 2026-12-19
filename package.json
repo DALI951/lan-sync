@@ -1,0 +1,14 @@
+{
+  "name": "lan-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local network sync: PC host + Android client, one shared codebase, no cloud",
+  "scripts": {
+    "host": "node host/server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --test tests/*.test.js",
+    "assets": "node scripts/copy-app-assets.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

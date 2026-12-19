@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F2EA">
+  <title>LAN Sync — DALI951</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">LS</span><span class="brand-name">LAN SYNC</span><span class="brand-sub">local first / no cloud</span></div>
+      <div class="top-right"><span id="status-pill" class="pill pill-off">OFFLINE</span><span id="device-name" class="device-name"></span></div>
+    </header>
+
+    <section id="host-panel" class="panel host-panel hidden">
+      <div class="panel-head"><h2>Host console</h2><span class="eyebrow">this PC</span></div>
+      <div class="host-grid">
+        <div class="host-actions">
+          <button id="btn-enable" class="btn btn-primary">Enable LAN Sync</button>
+          <button id="btn-disable" class="btn btn-ghost">Disable</button>
+          <p id="host-address" class="mono subtle"></p>
+        </div>
+        <div class="pin-block">
+          <span class="eyebrow">Pairing PIN — changes every 5 minutes</span>
+          <div id="pin-value" class="pin mono">—— —— ——</div>
+          <span id="pin-expiry" class="subtle mono"></span>
+        </div>
+      </div>
+      <div id="paired-devices" class="paired-devices"></div>
+    </section>
+
+    <section id="pair-panel" class="panel pair-panel hidden">
+      <div class="panel-head"><h2>Connect to host</h2><span class="eyebrow">pairing</span></div>
+      <div class="field-row">
+        <label>Host address<input id="host-input" class="input mono" placeholder="http://192.168.1.10:47611" autocomplete="off" inputmode="url"></label>
+        <label>Device name<input id="name-input" class="input" placeholder="My phone" autocomplete="off"></label>
+        <label>Six-digit PIN<input id="pin-input" class="input mono pin-input" placeholder="000000" autocomplete="one-time-code" inputmode="numeric" maxlength="6"></label>
+      </div>
+      <div class="button-row">
+        <button id="btn-pair" class="btn btn-primary">Pair device</button>
+        <button id="btn-discover" class="btn btn-ghost">Find hosts</button>
+        <button id="btn-unpair" class="btn btn-ghost hidden">Forget host</button>
+      </div>
+      <div id="discovered" class="discovered"></div>
+    </section>
+
+    <div id="error-bar" class="error-bar hidden"></div>
+
+    <section id="conflict-panel" class="panel conflict-panel hidden">
+      <div class="panel-head"><h2>Conflicts</h2><span class="eyebrow">safe resolution</span></div>
+      <div id="conflict-list"></div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel tasks-panel">
+        <div class="panel-head"><h2>Tasks</h2><span id="task-count" class="eyebrow">0 open</span></div>
+        <form id="task-form" class="field-row task-form">
+          <label class="grow">Task<input id="task-title" class="input" placeholder="What needs doing?" autocomplete="off"></label>
+          <label class="grow">Note<input id="task-notes" class="input" placeholder="optional" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit">Add task</button>
+        </form>
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel timer-panel">
+          <div class="panel-head"><h2>Focus timer</h2><span class="eyebrow">synced</span></div>
+          <div id="timer-clock" class="clock mono">00:00:00</div>
+          <div id="timer-task" class="subtle"></div>
+          <div class="button-row">
+            <button id="btn-start" class="btn btn-primary">Start</button>
+            <button id="btn-pause" class="btn btn-ghost">Pause</button>
+            <button id="btn-reset" class="btn btn-ghost">Reset</button>
+          </div>
+          <select id="timer-select" class="input" aria-label="Timer task"></select>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="panel-head"><h2>Statistics</h2><span class="eyebrow">live</span></div>
+          <div id="stats-grid" class="stats-grid"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel history-panel">
+      <div class="panel-head"><h2>Completion history</h2><span id="history-count" class="eyebrow">0 sessions</span></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <footer class="footer mono">LAN Sync v1 · host is the primary database · no cloud, no accounts</footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
